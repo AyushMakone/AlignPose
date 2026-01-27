@@ -1,0 +1,629 @@
+/* ---------------------------------- */
+/* 1. Global Variables and Setup (Updated for Vibrant Dark Theme) */
+/* ---------------------------------- */
+:root {
+    --primary-color: #a766ff; /* Vibrant Purple/Violet for main accents */
+    --secondary-color: #4affff; /* Bright Cyan for highlights/CTAs */
+    --gradient-start: #007bff; /* Button Gradient Start (Blue) */
+    --gradient-end: #ff00c8; /* Button Gradient End (Magenta) */
+    --text-dark: #e0f7fa; /* Light text for main headings on dark BG */
+    --text-light: #bbdefb; /* Slightly dimmer light text for body copy */
+    --bg-light: #121212; /* Very dark background for the page */
+    --bg-white: #1e003a; /* Dark violet card background */
+    --border-radius: 16px; /* Consistent rounded corners */
+    --shadow: 0 0 25px rgba(100, 20, 255, 0.2); /* Soft violet glow */
+}
+
+/* ---------------------------------- */
+/* 2. Universal Reset & Typography */
+/* ---------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-light);
+    background-color: var(--bg-light);
+    min-height: 100vh;
+    scroll-behavior: smooth; 
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Headings styles */
+h1, h2, h3, h4 {
+    color: var(--text-dark);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: 2.2rem;
+    text-align: center;
+}
+
+/* Section styling */
+.section {
+    padding: 4rem 0;
+}
+
+.section-title {
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-align: center;
+    color: var(--primary-color); /* Use primary color for section titles */
+    text-shadow: 0 0 15px rgba(167, 102, 255, 0.5);
+}
+
+
+/* ---------------------------------- */
+/* 3. Header & Navigation Styles */
+/* ---------------------------------- */
+.main-header {
+    background-color: #1a002e; /* Slightly different dark shade */
+    box-shadow: 0 0 20px rgba(167, 102, 255, 0.3); /* Neon glow shadow */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--secondary-color); /* Cyan logo */
+    text-decoration: none;
+    text-shadow: 0 0 10px rgba(74, 255, 255, 0.5);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 1.75rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+    text-shadow: 0 0 8px rgba(167, 102, 255, 0.8);
+}
+
+
+/* --- Call To Action (CTA) Button Styling - GLOBAL --- */
+.cta-button {
+    display: inline-block;
+    padding: 1rem 3rem; /* Slightly larger padding for main CTA */
+    border-radius: 50px;
+    /* Use the new vibrant button gradient */
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); 
+    color: var(--bg-white); /* White/light text */
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    /* Neon button shadow */
+    box-shadow: 0 0 30px rgba(255, 0, 200, 0.3);
+}
+
+.cta-button:hover {
+    transform: translateY(-3px) scale(1.02);
+    /* Enhanced button shadow on hover */
+    box-shadow: 0 0 50px rgba(255, 0, 200, 0.6);
+}
+
+/* ---------------------------------- */
+/* 5. Card and Feature Styling */
+/* ---------------------------------- */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    text-align: center;
+}
+
+.feature-card {
+    background-color: var(--bg-white); /* Dark violet background */
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(167, 102, 255, 0.1);
+    box-shadow: 0 0 20px rgba(167, 102, 255, 0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(167, 102, 255, 0.4);
+}
+
+.feature-card h3 {
+    color: var(--secondary-color); /* Cyan headings in cards */
+}
+
+.icon-circle {
+    display: inline-block;
+    width: 65px;
+    height: 65px;
+    line-height: 65px;
+    /* Use button gradient for icons */
+    background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+    color: var(--bg-white); 
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+    box-shadow: 0 0 15px rgba(255, 0, 200, 0.5);
+}
+
+
+/* =============================== */
+/* AlignPose Camera Interface (Vibrant Aesthetic - Main Tracker) */
+/* (This section retains the specific styles from previous turns) */
+/* =============================== */
+
+.apcam-container {
+  /* Retained specific gradient for the core module */
+  background: linear-gradient(145deg, #1e003a, #3c007a);
+  color: #e0f7fa; 
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 0 0 40px rgba(100, 20, 255, 0.4), 
+              inset 0 0 25px rgba(255, 255, 255, 0.08);
+  max-width: 720px;
+  margin: 4rem auto;
+  transition: all 0.4s ease;
+}
+
+.apcam-container:hover {
+  box-shadow: 0 0 60px rgba(100, 20, 255, 0.6),
+              inset 0 0 40px rgba(255, 255, 255, 0.1);
+}
+
+.apcam-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--primary-color); 
+  text-shadow: 0 0 20px rgba(167, 102, 255, 0.8);
+}
+
+.apcam-box {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+  border: 2px solid rgba(167, 102, 255, 0.6);
+  box-shadow: 0 0 35px rgba(167, 102, 255, 0.3);
+  max-width: auto;
+  margin: 0 auto 1.5rem;
+}
+
+#apcam-video {
+  display: block;
+  width: 100%;
+  height: 420px;
+  transform: scaleX(1); 
+}
+
+/* Controls Row Styling */
+.controls-row {
+  display: flex;
+  gap: 1rem; 
+  margin-top: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#apcam-start-btn {
+  /* Matching vibrant gradient */
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); 
+  color: #fff; 
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none;
+  padding: 0.9rem 2.5rem;
+  border-radius: 12px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 25px rgba(255, 0, 200, 0.3);
+}
+
+#apcam-start-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(255, 0, 200, 0.5);
+}
+
+.apcam-active {
+  background: #333;
+  color: var(--primary-color);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+
+/* AlignPose Tracking Enhancements */
+#apcam-pause-btn, #snapshot-btn, #settings-btn {
+  /* Use the same vibrant gradient and style as Pause/Resume */
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); 
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  padding: 0.7rem 1.8rem;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+}
+
+
+#apcam-pause-btn:hover, #snapshot-btn:hover, #settings-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(255, 0, 200, 0.5);
+}
+
+.apcam-glow {
+  animation: apcamPulse 2s infinite alternate;
+  box-shadow: 0 0 35px rgba(167, 102, 255, 0.5);
+}
+
+@keyframes apcamPulse {
+  from { box-shadow: 0 0 30px rgba(167, 102, 255, 0.3); }
+  to   { box-shadow: 0 0 50px rgba(167, 102, 255, 0.7); }
+}
+
+.apcam-canvas-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.apcam-posture-score {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--secondary-color); /* Cyan score color */
+  margin-top: 15px;
+  transition: color 0.3s ease;
+}
+
+/* AlignPose Overlay Enhancements */
+.apcam-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 1rem;
+  pointer-events: none;
+}
+
+.apcam-countdown {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 5rem;
+  color: var(--gradient-end); /* Magenta countdown */
+  text-shadow: 0 0 20px var(--gradient-end);
+  font-weight: 700;
+  display: none;
+}
+
+.apcam-box.active, .apcam-overlay.active {
+  box-shadow: 0 0 25px 5px var(--gradient-end); /* Magenta active shadow */
+  transition: box-shadow 0.4s ease-in-out;
+}
+
+#apcam-info {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  margin: 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--secondary-color); /* Set info text color consistently (Cyan) */
+}
+
+
+#apcam-settings-panel {
+  /* Vibrant background for settings */
+  background: rgba(167, 102, 255, 0.15); 
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  color: var(--primary-color); /* Purple text for settings */
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+#threshold-input {
+  border-radius: 6px;
+  border: 1px solid var(--primary-color); /* Purple border */
+  background: rgba(0,0,0,0.1);
+  color: #fff;
+  text-align: center;
+}
+
+
+/* =============================== */
+/* AlignPose Dashboard Styling     */
+/* =============================== */
+
+#apcam-dashboard-container {
+  text-align: center;
+  margin-top: 20px;
+}
+
+#show-dashboard-btn {
+  background: #00ff88;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #000;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+}
+
+#show-dashboard-btn:hover {
+  background: #00cc6a;
+}
+
+#apcam-dashboard {
+  margin-top: 20px;
+  background: rgba(15, 15, 15, 0.9);
+  border-radius: 12px;
+  padding: 20px;
+  color: #fff;
+  box-shadow: 0 0 25px rgba(0, 255, 136, 0.2);
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+.hidden {
+  display: none;
+}
+
+#dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#dashboard-header h3 {
+  color: #00ff88;
+  font-weight: 600;
+}
+
+#dashboard-header button {
+  background: transparent;
+  color: #fff;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+}
+
+#summary-cards {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.summary-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px 18px;
+  border-radius: 8px;
+  width: 180px;
+  text-align: center;
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.1);
+}
+
+.summary-card h4 {
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+.summary-card p {
+  font-size: 20px;
+  font-weight: bold;
+  color: #00ff88;
+}
+
+#posture-chart {
+  margin-top: 25px;
+  width: 100%;
+  height: 250px;
+}
+/* Styling for Export CSV Button in Dashboard Header */
+#dashboard-header #export-csv-btn {
+    /* Use a contrasting color, e.g., your primary purple */
+    background: var(--primary-color); 
+    color: #fff;
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+    margin-right: auto; /* Pushes the button to the left, separating it from the close button */
+    margin-left: 10px; /* Small gap from the H3 title */
+}
+
+#dashboard-header #export-csv-btn:hover {
+    background: #8b3cff; /* Slightly darker hover */
+}
+
+
+/* =============================== */
+/* AlignPose Side Layout & Advice  */
+/* =============================== */
+.apcam-flex-layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.advice-box {
+  flex: 0 0 280px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 12px;
+  padding: 15px;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+  font-family: 'Poppins', sans-serif;
+  height: fit-content;
+  transition: transform 0.3s ease;
+}
+
+.advice-box:hover {
+  transform: translateY(-4px);
+}
+
+.advice-box h4 {
+  color: #00ff88;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+#advice-text {
+  font-size: 0.95rem;
+  color: #e0e0e0;
+  line-height: 1.4;
+  text-align: left;
+}
+
+/* Responsive: move advice below camera on small screens */
+@media (max-width: 768px) {
+  .apcam-flex-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .advice-box {
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+/* ============================= */
+/* Break Reminder Styling        */
+/* ============================= */
+.reminder-box {
+  margin-top: 1.2rem;
+  background: rgba(15, 15, 15, 0.8);
+  border: 1px solid rgba(0, 255, 136, 0.4);
+  border-radius: 10px;
+  padding: 12px 18px;
+  color: #fff;
+  text-align: center;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.2);
+  transition: all 0.3s ease;
+}
+
+.reminder-box h4 {
+  color: #00ff88;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+#reminder-status {
+  color: #e0e0e0;
+  font-size: 0.95rem;
+}
+/* Style for the 'Reset Timer' Button inside the reminder box */
+#break-reminder-box button {
+    /* Use a contrasting, vibrant gradient */
+    background: linear-gradient(90deg, var(--color-secondary), var(--color-primary)); 
+    color: var(--bg-dark-main); /* Use the dark background color for high-contrast text */
+    font-size: 0.95rem; 
+    font-weight: 700;
+    
+    /* Padding maintains the button's size */
+    padding: 8px 15px; 
+    border: none;
+    border-radius: var(--border-radius-md); 
+    cursor: pointer;
+    margin-top: 10px;
+    display: block; /* Makes it take full width of the reminder box for a clean look */
+    width: 100%; /* Ensures button size is consistent */
+    
+    /* Neon Glow Effect */
+    box-shadow: 0 0 15px rgba(74, 255, 255, 0.7); /* Cyan glow */
+    transition: all 0.2s ease;
+}
+
+#break-reminder-box button:hover {
+    /* Increase glow and slight lift on hover */
+    box-shadow: 0 0 25px rgba(74, 255, 255, 1);
+    transform: translateY(-2px);
+}
+
+/* Style for the Break Interval Setting */
+.timer-setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 5px 0;
+    font-size: 0.95rem;
+    color: var(--color-body);
+}
+
+#break-interval {
+    width: 60px;
+    padding: 5px;
+    border-radius: 6px;
+    border: 2px solid var(--color-secondary); 
+    background: rgba(0,0,0,0.4);
+    color: var(--text-highlight);
+    text-align: center;
+    font-weight: 600;
+}

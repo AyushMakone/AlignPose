@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AlignPose — Launched!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* 1. Variables and Global Setup */
+    :root{
+      --bg:#071029;
+      --primary:#4f46e5;
+      --muted:#9fb0c8;
+      --text-main: #e6eef8;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial}
+    body{
+      /* Dark background with subtle gradients */
+      display:grid;place-items:center;
+      background:
+        radial-gradient(900px 420px at 8% 18%, rgba(79,70,229,0.06), transparent),
+        radial-gradient(700px 360px at 92% 82%, rgba(16,185,129,0.035), transparent),
+        var(--bg);
+      color:var(--text-main);
+      padding:28px;
+    }
+
+    /* 2. Main Content Container (Stage) */
+    .stage{
+      width:min(550px,96%);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      border-radius:16px;
+      padding:40px 28px;
+      display:flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      box-shadow:0 18px 50px rgba(2,6,23,0.6);
+    }
+
+    /* 3. Branding */
+    .brand{display:flex;flex-direction: column; align-items:center;gap:12px;margin-bottom: 24px;}
+    .logo{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--primary),#2dd4bf);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(79,70,229,0.12);font-weight:800; font-size: 24px;}
+    .logo span{font-family:monospace;color:#02122a}
+
+    .badge{display:inline-flex;background:rgba(79,70,229,0.08);padding:6px 12px;border-radius:999px;font-weight:600;color:var(--primary);font-size:14px}
+
+    /* 4. Headings and Text */
+    h1{margin:12px 0 10px 0;font-size:clamp(36px,5vw,56px);line-height:1.05; font-weight: 800;}
+    p.lead{margin:0 0 20px 0;color:var(--muted);line-height:1.6; max-width: 450px;}
+
+    /* 5. Call-to-Action Link (styled like a button) */
+    .cta-button {
+      /* Apply button-like styling */
+      background: linear-gradient(90deg, var(--primary), #2dd4bf);
+      border: none;
+      padding: 14px 30px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #051023; /* Very dark text on bright gradient */
+      font-size: 16px;
+      margin-top: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      /* Link specific styles */
+      text-decoration: none; /* Remove underline */
+      display: inline-block; /* Allows padding and width to work */
+    }
+
+    .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+    }
+
+    /* 6. Footer */
+    footer{margin-top:24px;color:var(--muted);font-size:13px;text-align:center}
+  </style>
+</head>
+<body>
+  <main class="stage" role="main">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span>AP</span></div>
+      <div class="badge">AlignPose</div>
+    </div>
+    
+    <!-- Updated the main title now that it's launched -->
+    <h1>An upgrade is coming...</h1>
+    <p class="lead">"AlignPose will update this very soon."</p>
+
+    <!-- LAUNCH LINK ADDED HERE -->
+    <a href="index.html" class="cta-button">Launch AlignPose</a>
+
+    <footer>© <span id="year"></span>AlignPose — Align. Improve. Evolve.</footer>
+  </main>
+
+  <script>
+    // Sets the current year for the copyright notice
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

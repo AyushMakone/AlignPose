@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Align Pose</title>
+
+  <!-- Shared stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Poppins Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+<!-- TensorFlow.js -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.12.0/dist/tf.min.js"></script>
+
+<!-- Pose Detection Model (Latest Stable) -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection/dist/pose-detection.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  
+</head>
+
+<body>
+  <!-- 1. Header -->
+  <header class="main-header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">AlignPose</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="posture_perfect.html">Posture Perfect</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="coming.html">Profile</a></li>
+          <li><a href="coming.html">⚙️</a></li>
+
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero -->
+    <section class="section" id="hero">
+      <div class="container" style="text-align: center;">
+        <h1
+          style="font-size: 3rem; font-weight: 800; color: var(--primary-color); margin-bottom: 0.5rem;">
+          Unlock Your Perfect Posture
+        </h1>
+        <p style="font-size: 1.25rem; max-width: 800px; margin: 1rem auto 2rem auto;">
+          Real-time posture tracking, personalized exercises, and ergonomic recommendations to transform your well-being.
+        </p>
+        <a href="#tracking" class="cta-button" style="background-color: var(--primary-color); padding: 1rem 3rem;">
+          Start Your Free Session
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <h2 class="section-title">Why Choose AlignPose?</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="icon-circle">🧘</div>
+            <h3>Live Posture Feedback</h3>
+            <p>Our AI monitors your body movements in real-time, providing instant alerts and corrections.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-circle">🏋️‍♀️</div>
+            <h3>Personalized Exercises</h3>
+            <p>Receive tailored strengthening and stretching routines based on your detected posture issues.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-circle">🧠</div>
+            <h3>Ergonomic Advice</h3>
+            <p>Get tips on setting up your workspace to prevent strain and maximize comfort.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tracking Section -->
+<section class="apcam-container" id="tracking">
+  <h2 class="apcam-title">AlignPose Posture Tracker</h2>
+  <p style="font-size: 1rem; max-width: 800px; margin: 1rem auto 2rem auto; text-align: center;">
+    Wait until the Model loads (approx: 2Min)
+  </p>
+
+  <div class="apcam-box" id="apcam-box" style="position: relative;">
+    <video id="apcam-video" autoplay playsinline muted style="width:100%; display:block;"></video>
+    <canvas id="apcam-canvas" class="apcam-canvas-overlay" 
+            style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;"></canvas>
+    <div id="apcam-overlay" class="apcam-overlay" 
+         style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;">
+      <div id="apcam-info" class="apcam-info">FPS: -- | Resolution: --</div>
+    </div>
+  </div>
+
+<div class="controls-row">
+  <button id="apcam-start-btn">Activate Camera</button>
+  <button id="apcam-pause-btn" style="display:none;">Pause Tracking</button>
+  <button id="snapshot-btn" style="display:none;">📸 Snapshot</button>
+  <button id="settings-btn" style="display:none;">⚙️ Settings</button>
+</div>
+
+<!-- Settings Panel -->
+<div id="apcam-settings-panel" style="display:none; margin-top:1rem; text-align:center;">
+  <label for="threshold-input">Alert Threshold: </label>
+  <input type="number" id="threshold-input" min="0" max="100" value="60" style="width:60px; padding:3px;">
+  
+  <label style="margin-left:1rem;">
+    <input type="checkbox" id="notify-toggle" checked>
+    Enable Notifications
+  </label>
+</div>
+
+
+  <div id="apcam-score" class="apcam-posture-score">Posture Score: --</div>
+  <div id="apcam-advice-box" class="advice-box">
+  <h4>Ergonomic Advice</h4>
+  <p id="advice-text">Your personalized tip will appear here.</p>
+</div>
+
+</section>
+
+
+<!-- ============================= -->
+<!-- AlignPose Health Insights Dashboard -->
+<!-- ============================= -->
+<div id="apcam-dashboard-container">
+  <button id="show-dashboard-btn">📊 View Health Insights</button>
+  <div id="break-reminder-box" class="reminder-box">
+    <h4>Break Reminder</h4>
+    
+    <div class="timer-setting">
+        <label for="break-interval">Set Break Interval (mins):</label>
+        <input type="number" id="break-interval" value="30" min="1" max="120">
+    </div>
+
+    <p id="reminder-status">Next break in: --</p>
+    <button onclick="startBreakTimer()">Reset Timer</button>
+  </div>
+
+</div>
+
+
+  <div id="apcam-dashboard" class="hidden">
+    <div id="dashboard-header">
+      <h3>Posture Health Insights</h3>
+      <button id="export-csv-btn">Export CSV</button>
+      <button id="close-dashboard-btn">✖</button>
+    </div>
+
+    <div id="summary-cards">
+      <div class="summary-card">
+        <h4>Average Score</h4>
+        <p id="avg-score">--</p>
+      </div>
+      <div class="summary-card">
+        <h4>Good Posture Time</h4>
+        <p id="good-time">--</p>
+      </div>
+      <div class="summary-card">
+        <h4>Longest Streak</h4>
+        <p id="streak">--</p>
+      </div>
+    </div>
+
+    <canvas id="posture-chart"></canvas>
+  </div>
+</div>
+
+
+</main> 
+  
+<!-- JS at the end for faster loading -->
+  <script src="script.js"></script>
+
+  <style>
+  /* Footer Specific Styles (Self-Contained) */
+  .app-footer {
+    background: linear-gradient(145deg, #1e003a, #3c007a); /* Dark Violet Gradient */
+    color: #bbdefb;
+    padding: 1.5rem 1rem;
+    margin-top: 2rem;
+    text-align: left; /* Changed from center */
+    border-top: 1px solid rgba(167, 102, 255, 0.2);
+    box-shadow: 0 -5px 20px rgba(100, 20, 255, 0.2);
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* NEW: Defines the top row structure */
+  .footer-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Allows stacking on small screens */
+    margin-bottom: 1rem;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    /* Allows the brand/tagline to shrink if needed */
+    flex-shrink: 0;
+  }
+
+  .footer-brand h4 {
+    color: #a766ff; /* Primary Purple/Violet */
+    font-size: 1.6rem; /* Slightly reduced size */
+    font-weight: 800;
+    /* Combined onto one line */
+    display: inline; 
+    margin-right: 0.5rem;
+    text-shadow: 0 0 10px rgba(167, 102, 255, 0.5);
+  }
+
+  .footer-brand p {
+    font-size: 0.95rem;
+    display: inline; /* Combined onto one line */
+    margin: 0; /* Removed extra vertical margin */
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    /* Aligns links to the right side */
+    justify-content: flex-end; 
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    flex-grow: 1; /* Allows links to push against the right edge */
+  }
+
+  .footer-links a {
+    color: #4affff; /* Secondary Cyan */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover {
+    color: #ff00c8; /* Magenta on hover */
+    text-shadow: 0 0 8px #ff00c8;
+  }
+  
+  .footer-credit {
+    font-size: 0.85rem;
+    color: rgba(187, 222, 251, 0.7);
+    text-align: right;
+    margin-top: 1rem;
+  }
+</style>
+
+<footer class="app-footer">
+  <div class="footer-content">
+    
+    <div class="footer-top-row">
+      <div class="footer-brand">
+        <h4>AlignPose</h4>
+        <p>Your AI Posture Partner — Align. Improve. Evolve.</p>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="privacy_policy.html">Privacy Policy</a></li>
+        <li><a href="tos.html">Terms of Services</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+
+    <p class="footer-credit">Developed by Ayush Makone.</p>
+  </div>
+</footer>
+</body>
+</html>

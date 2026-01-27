@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlignPose: User Feedback</title>
+    <!-- Link to a modern font like Poppins for a sleek look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+/* ---------------------------------- */
+/* 1. Global Variables and Setup (Vibrant Dark Theme) */
+/* ---------------------------------- */
+:root {
+    --primary-color: #a766ff; /* Vibrant Purple/Violet for main accents */
+    --secondary-color: #4affff; /* Bright Cyan for highlights/CTAs */
+    --gradient-start: #007bff; /* Button Gradient Start (Blue) */
+    --gradient-end: #ff00c8; /* Button Gradient End (Magenta) */
+    --text-dark: #e0f7fa; /* Light text for main headings on dark BG */
+    --text-light: #bbdefb; /* Dimmer light text for body copy */
+    --bg-dark: #121212; /* Very dark background for the page */
+    --bg-card: #1e003a; /* Dark violet card background */
+    --bg-secondary: #0d0d0d; /* Slightly darker background for alternate sections */
+    --border-radius: 16px; /* Consistent rounded corners */
+    --shadow-neon: 0 0 20px rgba(167, 102, 255, 0.4); /* Neon glow */
+}
+
+        /* ---------------------------------- */
+        /* 2. Global Reset & Typography */
+        /* ---------------------------------- */
+        * {
+            margin: 0;
+            padding: 0; 
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-light);
+            background-color: var(--bg-dark); 
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            color: var(--primary-color);
+            text-shadow: 0 0 15px rgba(167, 102, 255, 0.5);
+            margin-bottom: 3rem;
+            padding-top: 1rem;
+        }
+        
+        .feedback-section {
+            min-height: calc(100vh - 84px); /* Full height minus header height */
+            display: flex;
+            align-items: center;
+            padding: 2rem 0; /* Add padding for small screens */
+        }
+        
+        /* ---------------------------------- */
+        /* 3. Header & Navigation */
+        /* ---------------------------------- */
+        .main-header {
+            background-color: #1a002e; 
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 0 20px rgba(167, 102, 255, 0.3);
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            text-shadow: 0 0 10px rgba(74, 255, 255, 0.5);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            transition: color 0.3s, background-color 0.3s;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary-color); 
+            background-color: rgba(167, 102, 255, 0.1);
+            text-shadow: 0 0 8px rgba(167, 102, 255, 0.8);
+        }
+        
+        /* --- CTA/Submit Button Style --- */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: var(--bg-dark);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px; 
+            transition: all 0.3s ease;
+            box-shadow: 0 0 25px rgba(255, 0, 200, 0.3);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 40px rgba(255, 0, 200, 0.6);
+        }
+
+        /* ---------------------------------- */
+        /* 4. Feedback Form Styling */
+        /* ---------------------------------- */
+        .feedback-form-container {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 0 40px rgba(167, 102, 255, 0.2);
+            border: 1px solid rgba(167, 102, 255, 0.3);
+            width: 100%;
+        }
+        
+        .intro-text {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--text-dark);
+        }
+
+        .feedback-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(167, 102, 255, 0.5);
+            border-radius: 8px;
+            background-color: #2b0050;
+            color: var(--text-light);
+            font-family: inherit;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 10px rgba(74, 255, 255, 0.4);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Rating Group Styling */
+        .rating-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 0;
+            border-radius: 8px;
+        }
+        
+        .rating-group label {
+            display: block;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            padding: 8px;
+            border-radius: 8px;
+            background-color: #3b0060;
+            border: 1px solid rgba(167, 102, 255, 0.3);
+            flex-grow: 1;
+            font-weight: 400;
+        }
+
+        .rating-group input[type="radio"] {
+            display: none; /* Hide the actual radio button */
+        }
+        
+        .rating-group input[type="radio"]:checked + label {
+            background-color: var(--primary-color);
+            color: var(--bg-dark);
+            font-weight: 700;
+            box-shadow: var(--shadow-neon);
+            transform: scale(1.05);
+        }
+        
+        /* ---------------------------------- */
+        /* 5. Thank You Screen Styling (Merged) */
+        /* ---------------------------------- */
+        /* Neon Animation Keyframes */
+        @keyframes neon-glow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px var(--primary-color), 
+                    0 0 20px var(--primary-color), 
+                    0 0 30px var(--secondary-color);
+                transform: scale(1);
+            }
+            50% {
+                text-shadow: 
+                    0 0 15px var(--primary-color), 
+                    0 0 30px var(--secondary-color), 
+                    0 0 50px var(--secondary-color);
+                transform: scale(1.03);
+            }
+        }
+        
+        #thank-you-view {
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            min-height: 50vh;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        #thank-you-view h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            /* Apply the pulsing neon animation */
+            animation: neon-glow 2s ease-in-out infinite alternate;
+        }
+
+        #thank-you-view p {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+        }
+
+        /* Reset Button Styling (Reuse CTA) */
+        .reset-button {
+            width: auto;
+            min-width: 200px;
+        }
+
+
+        /* ---------------------------------- */
+        /* 6. Media Queries (Responsiveness) */
+        /* ---------------------------------- */
+        @media (max-width: 768px) {
+            .main-header .container, nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+            #thank-you-view h1 {
+                font-size: 3rem;
+            }
+            .rating-group {
+                flex-wrap: wrap;
+            }
+            .rating-group label {
+                flex-basis: calc(50% - 10px); /* 2 items per row */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 1. Header -->
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">AlignPose</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Tracker</a></li>
+                    <li><a href="feedback.html" class="active">Feedback</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Main Section Wrapper -->
+        <section id="feedback-main" class="feedback-section">
+            <div class="container">
+
+                <!-- 2.1. Feedback Form View -->
+                <div id="feedback-form-view">
+                    <h2 class="section-title">Share Your Feedback</h2>
+                    <div class="feedback-form-container">
+                        <p class="intro-text">Your opinion matters! Please take a moment to rate AlignPose and provide details on your experience. This helps us prioritize updates and improvements.</p>
+                        
+                        <form class="feedback-form" onsubmit="handleFormSubmit(event)">
+                            
+                            <!-- Optional User Info at the top -->
+                            <div class="form-group">
+                                <label for="name">Your Name (Optional)</label>
+                                <input type="text" id="name" placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address (Optional, for follow-up)</label>
+                                <input type="email" id="email" placeholder="you@example.com">
+                            </div>
+                            
+                            <!-- 1. Rating -->
+                            <div class="form-group">
+                                <label>Overall Rating (1 = Poor, 5 = Excellent)</label>
+                                <div class="rating-group" id="rating">
+                                    <input type="radio" id="rate1" name="rating" value="1" required><label for="rate1">1</label>
+                                    <input type="radio" id="rate2" name="rating" value="2"><label for="rate2">2</label>
+                                    <input type="radio" id="rate3" name="rating" value="3"><label for="rate3">3</label>
+                                    <input type="radio" id="rate4" name="rating" value="4"><label for="rate4">4</label>
+                                    <input type="radio" id="rate5" name="rating" value="5"><label for="rate5">5</label>
+                                </div>
+                            </div>
+
+                            <!-- 2. Feedback Type -->
+                            <div class="form-group">
+                                <label for="feedback-type">Feedback Type</label>
+                                <select id="feedback-type" required>
+                                    <option value="" disabled selected>Select an option...</option>
+                                    <option value="feature">Feature Request</option>
+                                    <option value="bug">Bug Report / Error</option>
+                                    <option value="general">General Comment / Suggestion</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <!-- 3. Detailed Comments -->
+                            <div class="form-group">
+                                <label for="comments">Detailed Comments</label>
+                                <textarea id="comments" required placeholder="Describe your experience, suggestion, or the bug you found..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="cta-button">Submit Feedback</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 2.2. Thank You Animation View (Hidden by default) -->
+                <div id="thank-you-view">
+                    <h1>Thank You!</h1>
+                    <p>Your valuable feedback has been successfully submitted and will help us improve AlignPose.</p>
+                    <p>We appreciate you taking the time to share your experience.</p>
+                    <button class="cta-button reset-button" onclick="showFormView()">Submit Another Feedback</button>
+                </div>
+
+            </div>
+        </section>
+<!----------------------------> 
+<!--.......Footer.......-->
+<!---------------------------->
+
+ <style>
+  /* Footer Specific Styles (Self-Contained) */
+  .app-footer {
+    background: linear-gradient(145deg, #1e003a, #3c007a);
+    color: #bbdefb;
+    /* REDUCED PADDING: Changed from 1.25rem to 1rem */
+    padding: 1rem 1rem; 
+    margin-top: 2rem;
+    text-align: left;
+    border-top: 1px solid rgba(167, 102, 255, 0.2);
+    box-shadow: 0 -5px 20px rgba(100, 20, 255, 0.2);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Defines the top row structure */
+  .footer-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    /* FURTHER SHIFT UP: Reduced margin-bottom from 0.5rem to 0.25rem */
+    margin-bottom: 0.25rem;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    /* Allows the brand/tagline to shrink if needed */
+    flex-shrink: 0;
+  }
+
+  .footer-brand h4 {
+    color: #a766ff;
+    font-size: 1.6rem;
+    font-weight: 800;
+    /* Combined onto one line */
+    display: inline;
+    margin-right: 0.5rem;
+    text-shadow: 0 0 10px rgba(167, 102, 255, 0.5);
+  }
+
+  .footer-brand p {
+    font-size: 0.95rem;
+    display: inline;
+    margin: 0;
+  }
+
+  /* This block is retained but unused in the HTML structure provided */
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    flex-grow: 1;
+  }
+
+
+  .footer-credit {
+    font-size: 0.85rem;
+    color: #E0E7FF; 
+    text-align: left;
+    /* FURTHER SHIFT UP: Reduced margin-top from 0.3rem to 0.1rem */
+    margin-top: 0.1rem; 
+  }
+</style>
+
+<footer class="app-footer">
+  <div class="footer-content">
+
+    <div class="footer-top-row">
+      <div class="footer-brand">
+        <h4>AlignPose</h4>
+        <p>Your AI Posture Partner — Align. Improve. Evolve.</p>
+      </div>
+
+
+    </div>
+
+    <p class="footer-credit">Developed by Ayush Makone.</p>
+  </div>
+</footer>
+    </main>
+    
+    <script>
+        // Store the original form HTML to easily reset it
+        const formView = document.getElementById('feedback-form-view');
+        const thankYouView = document.getElementById('thank-you-view');
+        
+        // --- View Switching Functions ---
+
+        function showFormView() {
+            thankYouView.style.opacity = '0';
+            setTimeout(() => {
+                thankYouView.style.display = 'none';
+                formView.style.display = 'block';
+                formView.style.opacity = '1';
+                document.getElementById('feedback-main').style.justifyContent = 'flex-start'; // Align form content to top
+            }, 300); // Wait for fade-out
+        }
+
+        function showThankYouView() {
+            formView.style.opacity = '0';
+            setTimeout(() => {
+                formView.style.display = 'none';
+
+                // Center the thank you message
+                document.getElementById('feedback-main').style.justifyContent = 'center';
+
+                thankYouView.style.display = 'flex';
+                thankYouView.style.opacity = '1';
+            }, 300); // Wait for fade-out
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // Simple validation to ensure required fields are checked
+            const ratingChecked = document.querySelector('input[name="rating"]:checked');
+            const comments = document.getElementById('comments').value.trim();
+
+            if (!ratingChecked || comments === '') {
+                // In a real app, you'd show a custom modal/toast error here. 
+                // For this demo, we'll just stop the submission.
+                console.error("Please fill out the required rating and comment fields.");
+                return;
+            }
+
+            // 1. Simulate form clearing
+            document.getElementById('feedback-type').selectedIndex = 0;
+            document.getElementById('comments').value = '';
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementsByName('rating').forEach(radio => radio.checked = false);
+            
+            // 2. Switch view to the animated Thank You screen
+            showThankYouView();
+        }
+        
+        // --- Initialization Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ensure the Thank You view is hidden and Form view is visible on load
+            thankYouView.style.display = 'none';
+            formView.style.display = 'block';
+
+            // Navigation active state logic: ensures 'Feedback' link is highlighted
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === 'feedback.html') {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

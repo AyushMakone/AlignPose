@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posture Perfect: Deformities & Solutions</title>
+    <!-- Link to a modern font like Poppins for a sleek look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+/* ---------------------------------- */
+/* 1. Global Variables and Setup (Vibrant Dark Theme) */
+/* ---------------------------------- */
+:root {
+    --primary-color: #a766ff; /* Vibrant Purple/Violet for main accents */
+    --secondary-color: #4affff; /* Bright Cyan for highlights/CTAs */
+    --gradient-start: #007bff; /* Button Gradient Start (Blue) */
+    --gradient-end: #ff00c8; /* Button Gradient End (Magenta) */
+    --text-dark: #e0f7fa; /* Light text for main headings on dark BG */
+    --text-light: #bbdefb; /* Dimmer light text for body copy */
+    --bg-dark: #121212; /* Very dark background for the page */
+    --bg-card: #1e003a; /* Dark violet card background */
+    --bg-secondary: #0d0d0d; /* Slightly darker background for alternate sections */
+    --border-radius: 16px; /* Consistent rounded corners */
+    --shadow-neon: 0 0 20px rgba(167, 102, 255, 0.4); /* Neon glow */
+}
+
+        /* ---------------------------------- */
+        /* 2. Global Reset & Typography */
+        /* ---------------------------------- */
+        * {
+            margin: 0;
+            padding: 0; 
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-light);
+            background-color: var(--bg-dark); 
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            color: var(--primary-color);
+            text-shadow: 0 0 15px rgba(167, 102, 255, 0.5);
+            margin-bottom: 3rem;
+            padding-top: 1rem;
+        }
+
+        h2, h3, h4 {
+            font-weight: 800;
+            color: var(--text-dark); 
+        }
+
+        /* ---------------------------------- */
+        /* 3. Header & Navigation */
+        /* ---------------------------------- */
+        .main-header {
+            background-color: #1a002e; /* Slightly darker violet */
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 0 20px rgba(167, 102, 255, 0.3);
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            text-shadow: 0 0 10px rgba(74, 255, 255, 0.5);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            transition: color 0.3s, background-color 0.3s;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color); 
+            background-color: rgba(167, 102, 255, 0.1);
+            text-shadow: 0 0 8px rgba(167, 102, 255, 0.8);
+        }
+
+        /* --- CTA Button Style --- */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: var(--bg-dark);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px; 
+            transition: all 0.3s ease;
+            box-shadow: 0 0 25px rgba(255, 0, 200, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 40px rgba(255, 0, 200, 0.6);
+        }
+
+        /* ---------------------------------- */
+        /* 4. Hero Section */
+        /* ---------------------------------- */
+        .hero-section {
+            background: linear-gradient(135deg, #4f007a 0%, #001f3f 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            box-shadow: inset 0 -5px 15px rgba(0,0,0,0.4);
+        }
+
+        .hero-section h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem); 
+            margin-bottom: 0.75rem;
+            color: var(--secondary-color);
+            text-shadow: 0 0 15px rgba(74, 255, 255, 0.8); 
+        }
+
+        .hero-section p {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--text-light);
+        }
+
+        /* ---------------------------------- */
+        /* 5. Content Sections (General) */
+        /* ---------------------------------- */
+        .content-section {
+            padding: 5rem 0; 
+            text-align: center;
+        }
+        .content-section:nth-child(even) {
+            background-color: var(--bg-secondary);
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; 
+            margin-top: 3rem;
+        }
+
+        .deformity-card, .pain-card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 0 20px rgba(167, 102, 255, 0.15);
+            text-align: left;
+            border-left: 6px solid;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-image: linear-gradient(to bottom, var(--primary-color), var(--gradient-end)) 1;
+        }
+        
+        .deformity-card:hover, .pain-card:hover {
+             transform: translateY(-5px);
+             box-shadow: 0 0 30px rgba(255, 0, 200, 0.4);
+        }
+        .deformity-card h4, .pain-card h4 {
+            color: var(--secondary-color); 
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Symptoms & Pain Map Styles */
+        .pain-card {
+            border-image: linear-gradient(to bottom, var(--secondary-color), var(--primary-color)) 1;
+        }
+        .pain-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 1rem;
+        }
+        .pain-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+        }
+        .pain-list li::before {
+            content: '•';
+            color: var(--gradient-end);
+            font-size: 1.5rem;
+            line-height: 0;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Preventative Habits */
+        .habits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 3rem;
+        }
+        .habit-item {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: left;
+            border-right: 4px solid var(--primary-color);
+            transition: background-color 0.2s;
+        }
+        .habit-item:hover {
+            background-color: #2c004f;
+        }
+        .habit-item strong {
+            display: block;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ---------------------------------- */
+        /* 6. Posture Self-Assessment */
+        /* ---------------------------------- */
+        .assessment-section {
+            background: linear-gradient(to top left, #3c007a 0%, #1e003a 100%);
+            color: var(--text-dark);
+            padding: 6rem 0;
+            box-shadow: inset 0 5px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .assessment-box {
+            max-width: 850px; 
+            margin: 0 auto;
+            padding: 3rem; 
+            background: rgba(45, 0, 75, 0.8);
+            border-radius: 20px; 
+            box-shadow: 0 0 35px rgba(167, 102, 255, 0.4); 
+            text-align: left;
+            border: 2px solid var(--primary-color);
+        }
+
+        .question-group {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(167, 102, 255, 0.2);
+        }
+
+        .question-group h4 {
+            margin-top: 0.5rem;
+            margin-bottom: 1.2rem;
+            font-size: 1.35rem;
+            border-left: 5px solid var(--secondary-color); 
+            padding-left: 15px;
+            color: var(--text-dark);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .assessment-btn {
+            padding: 0.8rem 1.5rem; 
+            border: 2px solid var(--primary-color); 
+            background: #28004f;
+            color: var(--text-dark);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 1.05rem;
+            flex-grow: 1;
+            min-width: 150px;
+            box-shadow: 0 0 10px rgba(167, 102, 255, 0.1);
+        }
+
+        .assessment-btn:hover {
+            border-color: var(--secondary-color);
+            background-color: #38006f;
+            box-shadow: 0 0 15px rgba(74, 255, 255, 0.4);
+        }
+
+        .assessment-btn.group-selected {
+            background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+            color: var(--bg-dark);
+            border-color: var(--gradient-end);
+            box-shadow: 0 0 15px rgba(255, 0, 200, 0.6);
+            transform: scale(1.02);
+        }
+
+        .result-message {
+            margin-top: 2.5rem;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        .result-message h4 {
+            color: inherit; 
+            border-left: none;
+            padding-left: 0;
+            font-size: 1.6rem;
+        }
+        .hidden {
+            display: none;
+        }
+        
+        /* Result message specific colors */
+        .result-low {
+            background-color: #004d40;
+            color: #b2ff59;
+            border: 1px solid #1de9b6;
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.4);
+        }
+        .result-medium {
+            background-color: #423000;
+            color: #ffcc80;
+            border: 1px solid #ffab40;
+            box-shadow: 0 0 20px rgba(255, 171, 64, 0.4);
+        }
+        .result-high {
+            background-color: #5d0000;
+            color: #ff8a80;
+            border: 1px solid #ff5252;
+            box-shadow: 0 0 20px rgba(255, 82, 82, 0.4);
+        }
+
+
+        /* ---------------------------------- */
+        /* 7. Interactive Solutions */
+        /* ---------------------------------- */
+        .solution-list {
+            list-style: none;
+            text-align: left;
+            max-width: 900px;
+            margin: 3rem auto 0;
+        }
+
+        .solution-list li {
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(167, 102, 255, 0.2);
+        }
+
+        .solution-header {
+            background: var(--bg-card);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .solution-header:hover {
+            background-color: #2c004f;
+        }
+
+        .solution-title {
+            color: var(--secondary-color);
+        }
+
+        .toggle-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            transition: transform 0.3s;
+        }
+        .solution-header[aria-expanded="true"] .toggle-icon {
+            transform: rotate(45deg); /* Change plus to X/close state */
+        }
+
+
+        .solution-details {
+            background: var(--bg-secondary);
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+        }
+
+        .solution-header[aria-expanded="true"] + .solution-details {
+            max-height: 500px; /* Large enough value to reveal content */
+            padding: 1.5rem 2rem;
+        }
+        
+        .solution-details p {
+            margin-bottom: 1rem;
+        }
+        .solution-details strong {
+            color: var(--primary-color);
+        }
+
+        /* ---------------------------------- */
+        /* 8. Media Queries (Responsiveness) */
+        /* ---------------------------------- */
+        @media (max-width: 768px) {
+            .main-header .container, nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .hero-section {
+                padding: 3rem 0;
+            }
+            .assessment-box {
+                padding: 1.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .solution-header {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+            .solution-header[aria-expanded="true"] + .solution-details {
+                 padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 1. Header -->
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">AlignPose</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Tracker</a></li>
+                    <li><a href="#deformities">Deformities</a></li>
+                    <li><a href="#symptoms">Pain Map</a></li>
+                    <li><a href="#assessment">Assessment</a></li>
+                    <li><a href="#solutions">Solutions</a></li>
+                    <li><a href="#habits">Habits</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="container">
+                <h2>Posture Perfect</h2>
+                <h2>Understanding Posture Perfection</h2>
+                <p>Explore common musculoskeletal issues and discover personalized strategies for optimal body alignment, powered by AI insights.</p>
+                <a href="#assessment" class="cta-button">Start Self-Assessment </a>
+            </div>
+        </section>
+
+        <!-- 3. Posture Deformities Section (Examples) -->
+        <section id="deformities" class="content-section">
+            <div class="container">
+                <h3 class="section-title">Common Posture Deformities</h3>
+                <div class="card-grid">
+                    
+                    <div class="deformity-card">
+                        <h4>Kyphosis (Hunchback)</h4>
+                        <p>Excessive outward curvature of the upper thoracic spine. Characterized by rounded shoulders and a hunched appearance. Often results in tight chest and weak upper back muscles.</p>
+                    </div>
+
+                    <div class="deformity-card">
+                        <h4>Lordosis (Swayback)</h4>
+                        <p>Excessive inward curvature of the lower spine (lumbar region). This causes the pelvis to tilt forward (anterior pelvic tilt) and is often due to tight hip flexors and a weak core/glutes.</p>
+                    </div>
+
+                    <div class="deformity-card">
+                        <h4>Scoliosis</h4>
+                        <p>A sideways curvature of the spine. Functional scoliosis can be caused by habits like carrying a heavy bag on one shoulder or always leaning on one arm, leading to muscle imbalance.</p>
+                    </div>
+
+                    <div class="deformity-card">
+                        <h4>Forward Head Posture (FHP)</h4>
+                        <p>The head shifts forward relative to the shoulders. For every inch the head moves forward, the neck muscles have to support 10 more pounds of weight, leading to chronic tension.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Symptoms & Pain Map -->
+        <section id="symptoms" class="content-section">
+            <div class="container">
+                <h3 class="section-title">The Pain Map: Symptoms by Posture Issue</h3>
+                <p>Identify which discomforts are likely linked to your alignment.</p>
+                <div class="card-grid">
+                    <div class="pain-card">
+                        <h4>Kyphosis Symptoms</h4>
+                        <ul class="pain-list">
+                            <li>Sharp upper back pain between shoulder blades.</li>
+                            <li>Tension headaches originating from the base of the skull.</li>
+                            <li>Difficulty taking a deep breath (restricted chest expansion).</li>
+                        </ul>
+                    </div>
+                    <div class="pain-card">
+                        <h4>Lordosis Symptoms</h4>
+                        <ul class="pain-list">
+                            <li>Chronic, dull pain in the lower back (lumbar region).</li>
+                            <li>Soreness in the hip flexors or a tight feeling in the groin area.</li>
+                            <li>Difficulty standing for long periods without back fatigue.</li>
+                        </ul>
+                    </div>
+                    <div class="pain-card">
+                        <h4>FHP Symptoms</h4>
+                        <ul class="pain-list">
+                            <li>Neck stiffness and reduced range of motion.</li>
+                            <li>Shoulder impingement or pain when lifting arms.</li>
+                            <li>Numbness or tingling in the arms/hands (due to nerve compression).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Posture Self-Assessment (Interactive) -->
+        <section id="assessment" class="assessment-section">
+            <div class="container">
+                <h3 class="section-title">Posture Self-Assessment</h3>
+                <div class="assessment-box">
+                    <p style="text-align: center; margin-bottom: 2rem;">Answer the following 6 questions honestly to determine your risk profile and get tailored solutions.</p>
+
+                    <div class="question-group" data-issue="Kyphosis">
+                        <h4>1. Upper Back Roundness</h4>
+                        <p>Do you notice a noticeable rounding or hunching in your upper back, especially when sitting or standing?</p>
+                        <div class="button-group">
+                            <button class="assessment-btn" data-value="0">Not at all</button>
+                            <button class="assessment-btn" data-value="1">Yes, often</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group" data-issue="Lordosis">
+                        <h4>2. Lower Back Arch</h4>
+                        <p>Do you feel an excessive arch or sway in your lower back, sometimes causing discomfort or a protruding abdomen?</p>
+                        <div class="button-group">
+                            <button class="assessment-btn" data-value="0">Rarely/Never</button>
+                            <button class="assessment-btn" data-value="1">Yes, consistently</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group" data-issue="Forward Head Posture">
+                        <h4>3. Head Position</h4>
+                        <p>When viewing yourself from the side, does your head appear to sit forward of your shoulders?</p>
+                        <div class="button-group">
+                            <button class="assessment-btn" data-value="0">No, it's aligned</button>
+                            <button class="assessment-btn" data-value="1">Yes, significantly</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group" data-issue="Asymmetry">
+                        <h4>4. Shoulder/Hip Alignment</h4>
+                        <p>Do you commonly sit with crossed legs, lean heavily on one elbow, or feel one shoulder is higher than the other?</p>
+                        <div class="button-group">
+                            <button class="assessment-btn" data-value="0">Rarely/No</button>
+                            <button class="assessment-btn" data-value="1">Yes, this is my habit</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group" data-issue="Mobility">
+                        <h4>5. Thoracic Mobility Test</h4>
+                        <p>Can you comfortably reach both arms straight overhead without your ribs flaring out or your lower back arching excessively?</p>
+                        <div class="button-group">
+                            <button class="assessment-btn" data-value="0">Yes, easily</button>
+                            <button class="assessment-btn" data-value="1">No, I feel restricted/I have to arch my back</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group" data-issue="Pectoral Tightness">
+                        <h4>6. Chest Tightness</h4>
+                        <p>If you lie flat on your back, do your arms fall naturally to the floor, or do they remain elevated/lifted?</p>
+                        <div class="button-group">
+                            <button class="assessment-btn" data-value="0">They fall flat</button>
+                            <button class="assessment-btn" data-value="1">They stay elevated/feel tight</button>
+                        </div>
+                    </div>
+
+                    <div id="result-message" class="result-message hidden">
+                        <!-- Assessment results will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 6. Interactive Solutions and Exercises -->
+        <section id="solutions" class="content-section">
+            <div class="container">
+                <h3 class="section-title">Tailored Posture Solutions & Exercises</h3>
+                <p>Click on any exercise to reveal detailed instructions and its primary benefit.</p>
+                
+                <ul class="solution-list">
+                    <li>
+                        <div class="solution-header" role="button" aria-expanded="false" aria-controls="solution1" tabindex="0">
+                            <span class="solution-title">Chin Tucks (For FHP)</span>
+                            <span class="toggle-icon">+</span>
+                        </div>
+                        <div id="solution1" class="solution-details">
+                            <p><strong>Instructions:</strong> Sit or stand tall. Look straight ahead. Gently pull your chin straight back, as if making a double chin. Keep your eyes level and avoid looking down. You should feel a stretch at the back of your neck and engagement of the deep neck flexors.</p>
+                            <p><strong>Reps:</strong> Hold for 5 seconds. Repeat 10-15 times, 2-3 times per day.</p>
+                        </div>
+                    </li>
+                    
+                    <li>
+                        <div class="solution-header" role="button" aria-expanded="false" aria-controls="solution2" tabindex="0">
+                            <span class="solution-title">Thoracic Extensions Over Roller (For Kyphosis)</span>
+                            <span class="toggle-icon">+</span>
+                        </div>
+                        <div id="solution2" class="solution-details">
+                            <p><strong>Instructions:</strong> Lie on your back with a foam roller perpendicular to your spine, placed just below your shoulder blades. Support your head with your hands. Gently arch your back over the roller, extending your mid-spine. Move the roller slowly up and down the thoracic spine, pausing on any tight spots.</p>
+                            <p><strong>Reps:</strong> Spend 2-3 minutes on this exercise daily.</p>
+                        </div>
+                    </li>
+                    
+                    <li>
+                        <div class="solution-header" role="button" aria-expanded="false" aria-controls="solution3" tabindex="0">
+                            <span class="solution-title">Pelvic Tilts (For Lordosis)</span>
+                            <span class="toggle-icon">+</span>
+                        </div>
+                        <div id="solution3" class="solution-details">
+                            <p><strong>Instructions:</strong> Lie flat on your back with knees bent and feet flat on the floor. Tighten your abdominal muscles and glutes to gently push your lower back down towards the floor, flattening the arch. This is a subtle movement.</p>
+                            <p><strong>Reps:</strong> Hold the flattened position for 5 seconds. Repeat 15 times, focusing on controlled, slow movement.</p>
+                        </div>
+                    </li>
+                    
+                    <li>
+                        <div class="solution-header" role="button" aria-expanded="false" aria-controls="solution4" tabindex="0">
+                            <span class="solution-title">Doorway Chest Stretch (For Tight Chest/Rounded Shoulders)</span>
+                            <span class="toggle-icon">+</span>
+                        </div>
+                        <div id="solution4" class="solution-details">
+                            <p><strong>Instructions:</strong> Stand in a doorway. Place one forearm on the door frame, elbow bent at 90 degrees. Step forward slowly with the foot on the same side until you feel a gentle stretch across your chest and front of your shoulder. Keep your back straight.</p>
+                            <p><strong>Reps:</strong> Hold the stretch for 30 seconds on each side.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 7. Preventative Micro-Habits -->
+        <section id="habits" class="content-section">
+            <div class="container">
+                <h3 class="section-title">Preventative Micro-Habits for Daily Life</h3>
+                <p>Small changes lead to big results. Adopt these routines to stop bad posture before it starts.</p>
+                
+                <div class="habits-grid">
+                    <div class="habit-item">
+                        <strong>The Water Trick</strong>
+                        <p>Keep your water bottle just out of easy reach. You'll have to fully stand or rotate to grab it, forcing frequent micro-breaks.</p>
+                    </div>
+                    <div class="habit-item">
+                        <strong>The Core Check-in</strong>
+                        <p>Every time you transition tasks (e.g., opening a new tab), briefly engage your core and gently tuck your tailbone to reset your neutral spine position.</p>
+                    </div>
+                    <div class="habit-item">
+                        <strong>Phone Eye-Level</strong>
+                        <p>Avoid looking down at your phone. Lift it to eye level while texting or browsing to prevent Forward Head Posture and reduce neck strain.</p>
+                    </div>
+                    <div class="habit-item">
+                        <strong>The Seated Switch</strong>
+                        <p>Set an alarm for every 30 minutes. When it rings, stand for 1 minute or change the micro-position of your feet and chair to distribute pressure.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Ergonomics Guide -->
+        <section id="ergonomics" class="content-section ergonomics-section">
+            <div class="container">
+                <h3 class="section-title">Ergonomics Essentials</h3>
+                <p>Optimizing your workspace is the first step to correcting chronic poor posture.</p>
+                
+                <div class="card-grid">
+                    <div class="deformity-card">
+                        <h4>Monitor Height</h4>
+                        <p>The top of the screen should be at or slightly below eye level. This prevents FHP and neck strain.</p>
+                    </div>
+                    <div class="deformity-card">
+                        <h4>Chair Support</h4>
+                        <p>Ensure your chair supports the natural curve of your lower back (lumbar support). Sit all the way back in the seat.</p>
+                    </div>
+                    <div class="deformity-card">
+                        <h4>Foot Placement</h4>
+                        <p>Feet should be flat on the floor or supported by a footrest. Knees should be at a 90-degree angle or slightly below the hips.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer removed as per user request -->
+
+    <script>
+        // ===========================================
+        // Posture Self-Assessment Logic (Updated for 6 questions)
+        // ===========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const questionGroups = document.querySelectorAll('.question-group');
+            const resultMessage = document.getElementById('result-message');
+            const totalQuestions = questionGroups.length; // Now dynamically 6
+            const answers = {}; 
+
+            // Initialize answers object
+            questionGroups.forEach(group => {
+                const issue = group.getAttribute('data-issue');
+                answers[issue] = null;
+            });
+
+            questionGroups.forEach(group => {
+                const issue = group.getAttribute('data-issue');
+                const buttons = group.querySelectorAll('.assessment-btn');
+
+                buttons.forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const value = parseInt(e.target.getAttribute('data-value'), 10);
+                        
+                        // 1. Update UI: Select button and deselect others in the group
+                        buttons.forEach(btn => btn.classList.remove('group-selected'));
+                        e.target.classList.add('group-selected');
+                        
+                        // 2. Update state
+                        answers[issue] = value;
+                        
+                        // 3. Check if all questions are answered
+                        const allAnswered = Object.values(answers).every(val => val !== null);
+
+                        if (allAnswered) {
+                            let totalPositiveScore = 0;
+                            const positiveIssues = [];
+                            
+                            // Calculate score and identify positive issues
+                            for (const key in answers) {
+                                if (answers[key] === 1) {
+                                    totalPositiveScore++;
+                                    positiveIssues.push(key);
+                                }
+                            }
+                            
+                            let riskTitle = "";
+                            let riskClass = "";
+                            let riskAdvice = "";
+                            
+                            // Determine risk profile based on score (Scale 0-6)
+                            if (totalPositiveScore === 0) {
+                                riskTitle = "Excellent Posture Habits!";
+                                riskClass = "result-low";
+                                riskAdvice = "Your assessment indicates strong postural awareness and muscle balance. Keep up the good work and maintain your ergonomic setup!";
+                            } else if (totalPositiveScore <= 2) {
+                                riskTitle = "Low to Moderate Posture Risk";
+                                riskClass = "result-medium";
+                                riskAdvice = `You may have minor imbalances related to: <strong>${positiveIssues.join(', ')}</strong>. This is the perfect time to start the suggested mobility exercises.`;
+                            } else {
+                                riskTitle = "High Posture Risk Detected";
+                                riskClass = "result-high";
+                                riskAdvice = `You scored high, indicating chronic issues and potential muscle weakness in areas like: <strong>${positiveIssues.join(', ')}</strong>. Consistent implementation of the tailored solutions and micro-habits is crucial.`;
+                            }
+
+                            // 4. Generate and display result message
+                            resultMessage.className = `result-message ${riskClass}`; 
+                            
+                            let messageContent = `
+                                <h4>${riskTitle} (Score: ${totalPositiveScore}/${totalQuestions})</h4>
+                                <p>${riskAdvice}</p>
+                            `;
+                            
+                            // Add action button
+                            resultMessage.innerHTML = messageContent + 
+                                `<a href="#solutions" class="cta-button" style="margin-top: 15px; display: block; max-width: 250px; margin-left: auto; margin-right: auto;">Go to Solutions &rarr;</a>`;
+                            
+                            resultMessage.classList.remove('hidden');
+                            
+                            // Scroll to the result message for better UX
+                            resultMessage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                        } else {
+                            // Hide the result message if not all questions are answered yet
+                            resultMessage.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+            
+            // ===========================================
+            // Interactive Solutions Toggle Logic
+            // ===========================================
+            const solutionHeaders = document.querySelectorAll('.solution-header');
+
+            solutionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const isExpanded = header.getAttribute('aria-expanded') === 'true';
+                    
+                    // Close all other open sections
+                    solutionHeaders.forEach(otherHeader => {
+                        if (otherHeader !== header && otherHeader.getAttribute('aria-expanded') === 'true') {
+                             otherHeader.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+
+                    // Toggle the current section
+                    header.setAttribute('aria-expanded', !isExpanded);
+                });
+                
+                // Add keyboard support for accessibility
+                header.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        header.click();
+                    }
+                });
+            });
+        });
+    </script>
+
+    
+  <style>
+  /* Footer Specific Styles (Self-Contained) */
+  .app-footer {
+    background: linear-gradient(145deg, #1e003a, #3c007a); /* Dark Violet Gradient */
+    color: #bbdefb;
+    padding: 1.5rem 1rem;
+    margin-top: 2rem;
+    text-align: left; /* Changed from center */
+    border-top: 1px solid rgba(167, 102, 255, 0.2);
+    box-shadow: 0 -5px 20px rgba(100, 20, 255, 0.2);
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* NEW: Defines the top row structure */
+  .footer-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Allows stacking on small screens */
+    margin-bottom: 1rem;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    /* Allows the brand/tagline to shrink if needed */
+    flex-shrink: 0;
+  }
+
+  .footer-brand h4 {
+    color: #a766ff; /* Primary Purple/Violet */
+    font-size: 1.6rem; /* Slightly reduced size */
+    font-weight: 800;
+    /* Combined onto one line */
+    display: inline; 
+    margin-right: 0.5rem;
+    text-shadow: 0 0 10px rgba(167, 102, 255, 0.5);
+  }
+
+  .footer-brand p {
+    font-size: 0.95rem;
+    display: inline; /* Combined onto one line */
+    margin: 0; /* Removed extra vertical margin */
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    /* Aligns links to the right side */
+    justify-content: flex-end; 
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    flex-grow: 1; /* Allows links to push against the right edge */
+  }
+
+  .footer-links a {
+    color: #4affff; /* Secondary Cyan */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover {
+    color: #ff00c8; /* Magenta on hover */
+    text-shadow: 0 0 8px #ff00c8;
+  }
+  
+  .footer-credit {
+    font-size: 0.85rem;
+    color: rgba(187, 222, 251, 0.7);
+    text-align: right;
+    margin-top: 1rem;
+  }
+</style>
+
+<footer class="app-footer">
+  <div class="footer-content">
+    
+    <div class="footer-top-row">
+      <div class="footer-brand">
+        <h4>AlignPose</h4>
+        <p>Your AI Posture Partner — Align. Improve. Evolve.</p>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="privacy_policy.html">Privacy Policy</a></li>
+        <li><a href="tos.html">Terms of Services</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+
+    <p class="footer-credit">Developed by Ayush Makone.</p>
+  </div>
+</footer>
+
+</body>
+</html>

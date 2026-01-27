@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlignPose - Comprehensive Privacy Policy</title>
+    
+    <!-- Shared stylesheet from style.css -->
+    <link rel="stylesheet" href="style.css" />
+    
+    <!-- Poppins Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ---------------------------------- */
+        /* DARK MODE OVERRIDES */
+        /* ---------------------------------- */
+        
+        /* General Body and Main Content Container */
+        body {
+            background-color: #1a1a2e !important; /* Deep Dark Background */
+            color: #f0f0f0 !important; /* Light Text */
+        }
+        
+        /* Header and Navigation */
+        .main-header {
+            background-color: #2c394b !important; /* Slightly lighter dark background for header */
+            border-bottom: 1px solid #4f46e5;
+        }
+        .main-header .logo,
+        .main-header a {
+            color: #ffffff !important; /* Ensure white text in header */
+        }
+
+        /* Content Section Typography */
+        .content-section p, .content-section ul, .content-section ol {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: #e0e0e0; /* Slightly off-white for body text */
+        }
+        
+        /* H1 - Main Title */
+        h1 {
+            color: #ffffff;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        /* H2 - Article Headings */
+        .content-section h2 {
+            color: #00e699; /* Bright green primary color for headings */
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #00e699; /* Bright green border */
+            padding-bottom: 10px;
+        }
+
+        /* H3 - Section Headings */
+        .content-section h3 {
+            color: #ffc457; /* Gold/Orange secondary color */
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #ffc457; /* Gold/Orange border */
+        }
+
+        /* H4 - Sub-Section Headings */
+        .content-section h4 {
+            color: #ffffff; /* White text */
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        /* Definitions Box (Key Terms) */
+        .definitions-box {
+            border: 2px solid #4f46e5; /* Primary color border */
+            background-color: #2c394b; /* Darker background */
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin: 25px 0;
+        }
+        /* Ensure all text inside definitions box is light */
+        .definitions-box p,
+        .definitions-box li,
+        .definitions-box h3 {
+            color: #f0f0f0 !important;
+        }
+
+        /* Privacy Highlight Box (Blue/Primary Color emphasis) */
+        .privacy-highlight-box {
+            border: 3px solid #00e699; /* Bright Green border */
+            background-color: #16213e; /* Very dark, emphasizing background */
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin: 30px 0;
+            font-weight: 600;
+        }
+        /* Ensure all text inside highlight box is light */
+        .privacy-highlight-box p,
+        .privacy-highlight-box li,
+        .privacy-highlight-box h4 {
+            color: #f0f0f0 !important;
+        }
+        
+        /* ---------------------------------- */
+        /* 1. Internal Document Styling (Augments style.css) - Non-color related rules */
+        /* ---------------------------------- */
+        
+        .content-section ul, .content-section ol {
+            padding-left: 30px;
+        }
+        .content-section ul {
+             list-style: disc; 
+        }
+        .content-section ol {
+             list-style: decimal;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header (Consistent with index.html) -->
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">AlignPose</a>
+            <nav>
+                <!-- Simplified link back to the main app -->
+                <a href="index.html" style="text-decoration: none; color: var(--text-dark); font-weight: 600;">&larr; Back to App</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="content-section">
+            <h1>Privacy Policy</h1>
+            <p><strong>Effective Date:</strong> November 8, 2024</p>
+            <p><strong>AlignTech Solutions</strong> ("we", "us", or "our") operates the **AlignPose AI Posture Partner** application and associated services (the "Service"). This Privacy Policy describes how we collect, use, and disclose information, including Personal Data, when you use our Service and explains the choices and rights you have concerning that data.</p>
+            
+            <p>We take your privacy seriously. This document is intended to be thorough and transparent, detailing every facet of our data handling practices, particularly emphasizing our **on-device processing model** which minimizes data collection.</p>
+
+            <div class="definitions-box">
+                <h3>Key Definitions Used in This Policy</h3>
+                <ul>
+                    <li><strong>Personal Data:</strong> Data about a living individual who can be identified from those data (or from those and other information either in our possession or likely to come into our possession). For AlignPose, this is primarily your User ID and any demographic data you might voluntarily provide.</li>
+                    <li><strong>Service:</strong> The AlignPose AI Posture Partner application.</li>
+                    <li><strong>User ID:</strong> The unique, anonymous identifier assigned to you by Firebase Authentication when you use the Service.</li>
+                    <li><strong>Controller:</strong> The natural or legal person who determines the purposes and means of processing Personal Data. AlignTech Solutions is the Controller of your saved data.</li>
+                    <li><strong>Processor:</strong> Any person or entity that processes Personal Data on behalf of the Controller. Google Firebase is a key Processor for our cloud storage services.</li>
+                </ul>
+            </div>
+
+            <!-- ARTICLE 1: DATA WE DO NOT COLLECT (VIDEO DATA) -->
+            <h2>Article 1: The Principle of On-Device Local Processing</h2>
+            <p>The core philosophy of the AlignPose Service is to maximize your privacy by ensuring that the most sensitive data—your live video feed and derived pose information—**never leaves your device.** This section provides extensive detail on the data that is processed *locally* and is *not* collected or stored by us.</p>
+
+            <h3>1.1 Real-Time Video and Audio Stream Data</h3>
+            <p>When you use the posture tracking feature, your device's camera and microphone (if enabled) capture real-time media streams. We want to be unequivocally clear about the nature of this stream:</p>
+            <ul>
+                <li>The raw video stream is accessed exclusively by the web browser's API (`navigator.mediaDevices.getUserMedia`).</li>
+                <li>This stream is passed directly to the TensorFlow.js model running within the browser environment.</li>
+                <li>The stream is **never transmitted** to AlignTech Solutions' servers, nor to any third-party servers.</li>
+                <li>The stream is terminated and released when you pause tracking or close the application.</li>
+            </ul>
+
+            <h3>1.2 Ephemeral Pose Keypoint and Health Metrics Data</h3>
+            <p>The **TensorFlow Pose Detection model** analyzes the video stream to determine the coordinates of key anatomical joints (keypoints). This is the data used to calculate your posture score. These keypoints and derived metrics are:</p>
+            <ul>
+                <li><strong>Generated Locally:</strong> The calculations happen entirely on your device's CPU/GPU.</li>
+                <li><strong>Ephemeral:</strong> The data points (e.g., coordinates for nose, shoulders, hips, etc.) exist only in your browser's memory for the duration of the current frame's processing cycle. They are immediately discarded and replaced by the data from the next video frame.</li>
+                <li><strong>Not Stored:</strong> We do not create persistent logs or records of your real-time posture keypoints or the fluctuating posture score.</li>
+                <li><strong>Not Used for Model Training:</strong> Since we do not collect this data, it cannot and will not be used by us or our partners to train any machine learning models.</li>
+            </ul>
+
+            <div class="privacy-highlight-box">
+                <h4>Privacy-by-Design Mandate: Zero-Data Collection for Live Posture Tracking</h4>
+                <p>AlignPose operates under a strict principle: your continuous, dynamic, and potentially sensitive health data (video, pose keypoints, and instantaneous scores) is protected by keeping it fully decentralized and local to your device. This design drastically reduces the risk of data breaches involving your biometric or health data.</p>
+            </div>
+
+
+            <!-- ARTICLE 2: DATA WE DO COLLECT AND STORE (SAVED DATA) -->
+            <h2>Article 2: Categories of Data We DO Collect and The Purpose of Collection</h2>
+            <p>We only collect and store data necessary for providing persistent application functionality (saving progress, maintaining settings) and system management, utilizing secure **Google Firebase Firestore** services.</p>
+
+            <h3>2.1 User Authentication and Identifier Data</h3>
+            <p>To enable multi-session use and the storage of your settings, we use a decentralized authentication process:</p>
+            <ul>
+                <li><strong>User ID (UID):</strong> An automatically generated, unique, non-guessable alphanumeric string assigned by Firebase Authentication. This ID is pseudonymous; it identifies your device/session but does not contain your name, email, or physical address.</li>
+                <li><strong>Authentication Token:</strong> We use an initial custom authentication token (`__initial_auth_token`) provided by the Canvas environment for secure initial sign-in. This token is used once and does not persistently store identifying information beyond generating the User ID.</li>
+            </ul>
+
+            <h3>2.2 Application Configuration and Content Data</h3>
+            <p>This is the static data you explicitly choose to save within the Service. This data is stored in the Firebase Firestore database, linked directly to your User ID.</p>
+            <ol>
+                <li><strong>Posture Snapshots:</strong>
+                    <ul>
+                        <li><strong>Image Data:</strong> When you click the "📸 Snapshot" button, a static, time-stamped image (typically a PNG or JPEG format) is generated from the video stream *at that instant*. This static image data is then converted and uploaded for storage.</li>
+                        <li><strong>Metadata:</strong> This includes the date and time of the snapshot, the posture score calculated at that moment, and any optional notes you may add.</li>
+                    </ul>
+                </li>
+                <li><strong>User Settings:</strong>
+                    <ul>
+                        <li><strong>Alert Threshold:</strong> The numerical value (0-100) you set for triggering posture alerts.</li>
+                        <li><strong>Notification Preferences:</strong> Boolean flags indicating whether you have enabled or disabled push notifications.</li>
+                        <li><strong>Timer Configurations:</strong> Any saved duration or interval settings you configure for timed tracking sessions.</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <h3>2.3 Technical and Usage Data (Automatically Collected)</h3>
+            <p>To monitor application performance, ensure security, and understand feature adoption, we may automatically log certain data:</p>
+            <ul>
+                <li><strong>Interaction Data:</strong> Logs related to database operations (e.g., successful snapshot save, setting update, data retrieval errors).</li>
+                <li><strong>Device Information:</strong> General, non-specific information such as browser type, operating system version, and screen resolution.</li>
+                <li><strong>IP Address:</strong> Standard server logs maintained by our hosting provider (Google Firebase) which record the Internet Protocol (IP) address used to access the Service. This is retained briefly for security and diagnostic purposes.</li>
+            </ul>
+
+            <!-- ARTICLE 3: LEGAL BASIS AND USES OF DATA -->
+            <h2>Article 3: Legal Basis for Processing and Data Utilization</h2>
+
+            <h3>3.1 The Purposes for Processing Collected Data</h3>
+            <p>We use the collected data solely for the following legitimate business purposes:</p>
+            <ul>
+                <li><strong>Service Provision:</strong> To deliver the core functionality of the AlignPose application, including loading your saved settings and displaying your snapshot history across sessions.</li>
+                <li><strong>Personalization:</strong> To tailor the application experience, such as ensuring your custom alert threshold is active during a tracking session.</li>
+                <li><strong>Security and Fraud Prevention:</strong> To protect the integrity of the Service, secure the database against unauthorized access, and detect misuse.</li>
+                <li><strong>Performance and Analytics:</strong> To analyze the stability and performance of our database structure and application logic (e.g., monitoring database query speeds).</li>
+                <li><strong>Legal Compliance:</strong> To comply with legal obligations and legal process, such as responding to lawful requests from public and government authorities.</li>
+            </ul>
+
+            <h3>3.2 Legal Basis under GDPR (EEA/UK Users)</h3>
+            <p>For users located in the European Economic Area (EEA) and the United Kingdom, our legal grounds for processing Personal Data are:</p>
+            <ol>
+                <li><strong>Contractual Necessity:</strong> Processing your User ID and settings is necessary for us to perform the contract with you—that is, to provide the Service you requested (saving your progress).</li>
+                <li><strong>Legitimate Interests:</strong> We rely on legitimate interests for processing technical and usage data to improve the application, ensure its security, and conduct necessary internal maintenance, provided these interests do not override your fundamental rights and freedoms.</li>
+                <li><strong>Consent:</strong> We rely on your explicit consent for certain optional functions, such as enabling push notifications, where applicable. You may withdraw this consent at any time.</li>
+                <li><strong>Legal Obligation:</strong> Processing data when necessary to comply with applicable laws, regulations, and legal processes.</li>
+            </ol>
+            
+            <!-- ARTICLE 4: DATA DISCLOSURE AND SHARING -->
+            <h2>Article 4: Disclosure and Sharing of Your Personal Data</h2>
+
+            <h3>4.1 Service Providers (Data Processors)</h3>
+            <p>We use third-party companies to facilitate our Service ("Service Providers"), to provide the Service on our behalf, or to assist us in analyzing how our Service is used. These third parties have access to your Personal Data only to perform these tasks on our behalf and are obligated not to disclose or use it for any other purpose.</p>
+            <ul>
+                <li><strong>Google Firebase (Google LLC):</strong> This is our primary and sole cloud storage and authentication provider. Your User ID and Saved Application Data (Settings, Snapshots) are hosted securely on Firebase Firestore. Google acts as a Processor, providing security, database infrastructure, and authentication services.</li>
+            </ul>
+
+            <h3>4.2 Legal Requirements and Disclosure</h3>
+            <p>AlignTech Solutions may disclose your Personal Data in the good faith belief that such action is necessary to:</p>
+            <ul>
+                <li>Comply with a legal obligation or court order.</li>
+                <li>Protect and defend the rights or property of AlignTech Solutions.</li>
+                <li>Prevent or investigate possible wrongdoing in connection with the Service.</li>
+                <li>Protect the personal safety of users of the Service or the public.</li>
+                <li>Protect against legal liability.</li>
+            </ul>
+
+            <h3>4.3 Business Transactions</h3>
+            <p>If AlignTech Solutions is involved in a merger, acquisition, or asset sale, your Personal Data may be transferred. We will provide notice before your Personal Data is transferred and becomes subject to a different Privacy Policy.</p>
+
+            <!-- ARTICLE 5: DATA SECURITY AND INTERNATIONAL TRANSFERS -->
+            <h2>Article 5: Data Security and International Data Transfers</h2>
+
+            <h3>5.1 Security of Data</h3>
+            <p>The security of your data is paramount. While no method of transmission over the Internet or method of electronic storage is 100% secure, we strive to use commercially acceptable means to protect your Personal Data. Our approach relies on the enterprise-grade security infrastructure provided by Google Firebase:</p>
+            <ul>
+                <li><strong>Encryption:</strong> Data stored in Firebase Firestore is encrypted at rest, and all communication between your device and Firebase is encrypted using Transport Layer Security (TLS/SSL).</li>
+                <li><strong>Access Control:</strong> Data is secured using Firebase Security Rules, ensuring that your Saved Application Data can only be read or written by the specific User ID to which it belongs.</li>
+            </ul>
+            <p>However, we cannot guarantee its absolute security, and we remind users that data transmission is always undertaken at your own risk.</p>
+
+            <h3>5.2 International Data Transfers</h3>
+            <p>Your information, including Personal Data, may be transferred to — and maintained on — computers located outside of your state, province, country, or other governmental jurisdiction where the data protection laws may differ from those in your jurisdiction.</p>
+            <p>As we use Google Firebase, your data may be stored on servers located in various regions globally, including the United States. By using our Service, you consent to this transfer. AlignTech Solutions takes all steps reasonably necessary to ensure that your data is treated securely and in accordance with this Privacy Policy, and no transfer of your Personal Data will take place to an organization or a country unless there are adequate controls in place, including the security of your data and other personal information (e.g., Standard Contractual Clauses, where applicable).</p>
+
+            <!-- ARTICLE 6: DATA RETENTION POLICIES -->
+            <h2>Article 6: Detailed Data Retention Policies</h2>
+            <p>AlignTech Solutions retains your Personal Data only for as long as is necessary for the purposes set out in this Privacy Policy. We will retain and use your data to the extent necessary to comply with our legal obligations (for example, if we are required to retain your data to comply with applicable laws), resolve disputes, and enforce our legal agreements and policies.</p>
+
+            <h3>6.1 Retention of Saved Application Data</h3>
+            <p>Your **Saved Application Data** (Snapshots and Settings) is retained indefinitely while your User ID remains active. We define an active User ID as one that has accessed the Service or made a database transaction within the last **eighteen (18) months**.</p>
+            <ul>
+                <li><strong>Inactivity Policy:</strong> If your User ID is deemed inactive for a continuous period exceeding eighteen (18) months, we reserve the right to initiate a process for the secure, irreversible deletion of all associated data.</li>
+                <li><strong>Deletion Upon Request:</strong> If you exercise your Right of Deletion (see Articles 7 and 8), all associated data will be purged within thirty (30) days of verified request receipt.</li>
+            </ul>
+
+            <h3>6.2 Retention of Technical Logs</h3>
+            <p>Technical logs (such as IP addresses and error logs) maintained by Firebase are typically retained for a short period (e.g., 30 to 90 days) for security incident analysis and diagnostic purposes, after which they are automatically deleted or anonymized.</p>
+
+
+            <!-- ARTICLE 7: EUROPEAN ECONOMIC AREA (EEA) AND UK PRIVACY RIGHTS (GDPR) -->
+            <h2>Article 7: Rights for European Economic Area (EEA) and UK Users (GDPR)</h2>
+            <p>If you are a resident of the European Economic Area (EEA) or the United Kingdom, you have the following data protection rights under the General Data Protection Regulation (GDPR). We are committed to upholding these rights.</p>
+
+            <h3>7.1 Your Data Protection Rights under GDPR</h3>
+            <ol>
+                <li><strong>The right to access:</strong> You have the right to request copies of your Personal Data. We may charge you a small fee for this service.</li>
+                <li><strong>The right to rectification:</strong> You have the right to request that we correct any information you believe is inaccurate or complete information you believe is incomplete. Since most of your data is generated or provided by you (e.g., settings), you can typically rectify it directly within the application.</li>
+                <li><strong>The right to erasure ("Right to be Forgotten"):</strong> You have the right to request that we erase your Personal Data, under certain conditions, such as when the data is no longer necessary for the purpose for which it was collected.</li>
+                <li><strong>The right to restrict processing:</strong> You have the right to request that we restrict the processing of your Personal Data, under certain conditions (e.g., pending a verification of accuracy).</li>
+                <li><strong>The right to object to processing:</strong> You have the right to object to our processing of your Personal Data, under certain conditions, specifically where we rely on legitimate interests as the legal basis.</li>
+                <li><strong>The right to data portability:</strong> You have the right to request that we transfer the data that we have collected to another organization, or directly to you, under certain conditions, in a structured, commonly used, machine-readable format.</li>
+                <li><strong>The right to withdraw consent:</strong> You have the right to withdraw your consent at any time where AlignTech Solutions relied on your consent to process your Personal Data (e.g., for optional notifications).</li>
+            </ol>
+            
+            <p>To exercise any of these rights, please contact us using the details provided in Article 9. Please note that we may ask you to verify your identity by providing your unique User ID before responding to such requests.</p>
+            
+            <h3>7.2 Right to Lodge a Complaint</h3>
+            <p>You also have the right to complain to a Data Protection Authority about our collection and use of your Personal Data. For more information, please contact your local data protection authority in the EEA.</p>
+
+
+            <!-- ARTICLE 8: CALIFORNIA CONSUMER PRIVACY ACT (CCPA/CPRA) RIGHTS -->
+            <h2>Article 8: California Consumer Privacy Act (CCPA/CPRA) Rights</h2>
+            <p>This section applies exclusively to California residents and addresses the specific requirements of the California Consumer Privacy Act (CCPA), as amended by the California Privacy Rights Act (CPRA). AlignTech Solutions is typically a "Service Provider" or may qualify as a "Business" under these definitions depending on context.</p>
+
+            <h3>8.1 Categories of Information Collected and Disclosed</h3>
+            <p>In the preceding 12 months, we have collected the following categories of Personal Information, primarily derived from your interaction with our Service:</p>
+            <ul>
+                <li><strong>Identifiers:</strong> Pseudonymous identifiers (User ID).</li>
+                <li><strong>Internet or other similar network activity:</strong> Interaction Data, Device Information, and IP Address (as detailed in Article 2.3).</li>
+                <li><strong>Sensitive Personal Information (SPI):</strong> We may collect posture snapshot images which, if combined with other data, could potentially be considered health or biometric data, though we collect them only with your explicit action (the "Snapshot" button).</li>
+            </ul>
+            <p>We do not "sell" your Personal Information as that term is defined under the CCPA/CPRA. We share information only with our Service Providers (Google Firebase) to operate the Service.</p>
+
+            <h3>8.2 Your California Privacy Rights</h3>
+            <p>California consumers have the right to request:</p>
+            <ol>
+                <li><strong>Right to Know:</strong> Disclosure of the specific pieces of Personal Information we have collected about you.</li>
+                <li><strong>Right to Delete:</strong> Deletion of your Personal Information, subject to certain exceptions.</li>
+                <li><strong>Right to Correct:</strong> The correction of inaccurate Personal Information we maintain about you.</li>
+                <li><strong>Right to Opt-Out of Sale or Sharing:</strong> As we do not sell your data, no opt-out is necessary.</li>
+                <li><strong>Right to Limit Use and Disclosure of SPI:</strong> The right to limit the use or disclosure of your Sensitive Personal Information (SPI) to only what is necessary to perform the services or reasonably expected by the consumer.</li>
+            </ol>
+            <p>To exercise these rights, please submit a verifiable consumer request to us using the contact information provided in Article 9. We will require your unique User ID to verify your identity.</p>
+
+            <!-- ARTICLE 9: CHILDREN'S PRIVACY -->
+            <h2>Article 9: Children's Privacy and Age Restrictions</h2>
+            <p>The AlignPose Service is not intended for use by individuals under the age of eighteen (18) years ("Children"). We do not knowingly collect, solicit, or market to Personal Data from children. We take the privacy of children very seriously and are committed to complying with all applicable laws, including the Children's Online Privacy Protection Act (COPPA).</p>
+            <ul>
+                <li><strong>Age Verification:</strong> By using the Service, you represent that you are at least 18 years of age or that you are the parent or guardian of a user who is between the ages of 13 and 18 and you consent to such minor dependent’s use of the Service.</li>
+                <li><strong>Removal Process:</strong> If you are a parent or guardian and become aware that your child has provided us with Personal Data without your consent, please contact us immediately. Upon verification, we will take immediate steps to remove that information from our servers and terminate the associated User ID.</li>
+            </ul>
+            
+            <!-- ARTICLE 10: CHANGES TO THIS PRIVACY POLICY -->
+            <h2>Article 10: Changes to This Privacy Policy</h2>
+            <p>We may update this Privacy Policy periodically to reflect changes to our practices or for other operational, legal, or regulatory reasons. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Effective Date" at the top of this Policy.</p>
+            <ul>
+                <li><strong>Material Changes:</strong> For material changes, we may notify you through a prominent notice on our Service or via other means prior to the change becoming effective.</li>
+                <li><strong>Review Obligation:</strong> You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.</li>
+            </ul>
+
+            <!-- ARTICLE 11: CONTACT US -->
+            <h2>Article 11: Contact Information and Exercising Your Rights</h2>
+            <p>If you have any questions about this Privacy Policy, or if you wish to exercise any of your statutory rights (such as the Right to Access or Right to Deletion), please contact our Data Privacy Officer (DPO) via the following methods:</p>
+
+            <h3>11.1 Contact Details</h3>
+            <ul>
+                <li><strong>By Email:</strong> privacy[at]aligntechsolutions.com</li>
+                <li><strong>By Postal Mail:</strong>
+                    <address style="color: #e0e0e0;">
+                        AlignTech Solutions, LLC<br>
+                        Attn: Data Privacy Officer<br>
+                        1000 Innovation Way, Suite 400<br>
+                        Future City, CA 90210<br>
+                        United States
+                    </address>
+                </li>
+            </ul>
+
+            <h3>11.2 Verification Requirements</h3>
+            <p>When submitting a request, please include your **AlignPose User ID** (which can be located in the browser console when the Service is active) to allow us to verify your identity and locate your pseudonymous data accurately. We are legally required to verify your identity before granting access to or deleting your Personal Data.</p>
+
+        </div>
+    </main>
+    
+    <!----------------------------> 
+<!--.......Footer.......-->
+<!---------------------------->
+
+ <style>
+  /* Footer Specific Styles (Self-Contained) */
+  .app-footer {
+    background: linear-gradient(145deg, #1e003a, #3c007a);
+    color: #bbdefb;
+    /* REDUCED PADDING: Changed from 1.25rem to 1rem */
+    padding: 1rem 1rem; 
+    margin-top: 2rem;
+    text-align: left;
+    border-top: 1px solid rgba(167, 102, 255, 0.2);
+    box-shadow: 0 -5px 20px rgba(100, 20, 255, 0.2);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Defines the top row structure */
+  .footer-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    /* FURTHER SHIFT UP: Reduced margin-bottom from 0.5rem to 0.25rem */
+    margin-bottom: 0.25rem;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    /* Allows the brand/tagline to shrink if needed */
+    flex-shrink: 0;
+  }
+
+  .footer-brand h4 {
+    color: #a766ff;
+    font-size: 1.6rem;
+    font-weight: 800;
+    /* Combined onto one line */
+    display: inline;
+    margin-right: 0.5rem;
+    text-shadow: 0 0 10px rgba(167, 102, 255, 0.5);
+  }
+
+  .footer-brand p {
+    font-size: 0.95rem;
+    display: inline;
+    margin: 0;
+  }
+
+  /* This block is retained but unused in the HTML structure provided */
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    flex-grow: 1;
+  }
+
+
+  .footer-credit {
+    font-size: 0.85rem;
+    color: #E0E7FF; 
+    text-align: left;
+    /* FURTHER SHIFT UP: Reduced margin-top from 0.3rem to 0.1rem */
+    margin-top: 0.1rem; 
+  }
+</style>
+
+<footer class="app-footer">
+  <div class="footer-content">
+
+    <div class="footer-top-row">
+      <div class="footer-brand">
+        <h4>AlignPose</h4>
+        <p>Your AI Posture Partner — Align. Improve. Evolve.</p>
+      </div>
+
+
+    </div>
+
+    <p class="footer-credit">Developed by Ayush Makone.</p>
+  </div>
+</footer>
+</body>
+</html>

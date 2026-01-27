@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlignPose: Contact Us</title>
+    <!-- Link to a modern font like Poppins for a sleek look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+/* ---------------------------------- */
+/* 1. Global Variables and Setup (Vibrant Dark Theme) */
+/* ---------------------------------- */
+:root {
+    --primary-color: #a766ff; /* Vibrant Purple/Violet for main accents */
+    --secondary-color: #4affff; /* Bright Cyan for highlights/CTAs */
+    --gradient-start: #007bff; /* Button Gradient Start (Blue) */
+    --gradient-end: #ff00c8; /* Button Gradient End (Magenta) */
+    --text-dark: #e0f7fa; /* Light text for main headings on dark BG */
+    --text-light: #bbdefb; /* Dimmer light text for body copy */
+    --bg-dark: #121212; /* Very dark background for the page */
+    --bg-card: #1e003a; /* Dark violet card background */
+    --bg-secondary: #0d0d0d; /* Slightly darker background for alternate sections */
+    --border-radius: 16px; /* Consistent rounded corners */
+    --shadow-neon: 0 0 20px rgba(167, 102, 255, 0.4); /* Neon glow */
+}
+
+        /* ---------------------------------- */
+        /* 2. Global Reset & Typography */
+        /* ---------------------------------- */
+        * {
+            margin: 0;
+            padding: 0; 
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-light);
+            background-color: var(--bg-dark); 
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            color: var(--primary-color);
+            text-shadow: 0 0 15px rgba(167, 102, 255, 0.5);
+            margin-bottom: 3rem;
+            padding-top: 1rem;
+        }
+        
+        .contact-section {
+            padding: 5rem 0;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+
+        /* ---------------------------------- */
+        /* 3. Header & Navigation */
+        /* ---------------------------------- */
+        .main-header {
+            background-color: #1a002e; /* Slightly darker violet */
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 0 20px rgba(167, 102, 255, 0.3);
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            text-shadow: 0 0 10px rgba(74, 255, 255, 0.5);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            transition: color 0.3s, background-color 0.3s;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary-color); 
+            background-color: rgba(167, 102, 255, 0.1);
+            text-shadow: 0 0 8px rgba(167, 102, 255, 0.8);
+        }
+        
+        /* --- CTA/Submit Button Style --- */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: var(--bg-dark);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px; 
+            transition: all 0.3s ease;
+            box-shadow: 0 0 25px rgba(255, 0, 200, 0.3);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 40px rgba(255, 0, 200, 0.6);
+        }
+
+        /* ---------------------------------- */
+        /* 4. Contact Form Styling */
+        /* ---------------------------------- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 0 40px rgba(167, 102, 255, 0.2);
+            border: 1px solid rgba(167, 102, 255, 0.3);
+        }
+        
+        .contact-info h3 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(74, 255, 255, 0.5);
+            padding-bottom: 0.5rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-details {
+            margin-top: 2rem;
+        }
+        
+        .contact-details a {
+            display: flex;
+            align-items: center;
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .contact-details a:hover {
+            color: var(--secondary-color);
+        }
+
+        .contact-details svg {
+            margin-right: 15px;
+            width: 24px;
+            height: 24px;
+            fill: var(--primary-color);
+        }
+        
+        /* Form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(167, 102, 255, 0.5);
+            border-radius: 8px;
+            background-color: #2b0050;
+            color: var(--text-light);
+            font-family: inherit;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 10px rgba(74, 255, 255, 0.4);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Message Box Styling for Confirmation */
+        #message-box {
+            background-color: #3b0060;
+            color: var(--secondary-color); /* Bright Cyan */
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 1.5rem; /* Increased margin for visibility */
+            font-weight: 700; /* Bolder font */
+            box-shadow: 0 0 15px rgba(74, 255, 255, 0.3); /* Subtle neon glow */
+            opacity: 1;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+
+        /* ---------------------------------- */
+        /* 5. Media Queries (Responsiveness) */
+        /* ---------------------------------- */
+        @media (max-width: 768px) {
+            .main-header .container, nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+            .contact-section {
+                 padding: 3rem 0;
+            }
+            .contact-info {
+                padding-bottom: 20px;
+                border-bottom: 1px dashed rgba(167, 102, 255, 0.3);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 1. Header -->
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">AlignPose</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Tracker</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2 class="section-title">Get In Touch</h2>
+                
+                <div class="contact-grid">
+                    
+                    <div class="contact-info">
+                        <h3>We're Here to Help Your Posture Journey</h3>
+                        <p>Whether you have a question about the technology, need support, or have feedback on our posture guide, the AlignPose team is ready to listen.</p>
+                        
+                        <p>Fill out the form or reach out directly using the details below.</p>
+                        
+                        <div class="contact-details">
+                            <a href="mailto:support@alignpose.com">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
+                                support@alignpose.com
+                            </a>
+                            <a href="#">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                                General Inquiries
+                            </a>
+                            <a href="coming.html">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.029c-5.516 0-9.998 4.48-9.998 9.997 0 4.437 2.895 8.2 6.88 9.507.5.093.684-.217.684-.483 0-.237-.01-1.031-.015-1.996-2.825.613-3.411-1.196-3.411-1.196-.462-1.173-1.127-1.485-1.127-1.485-.923-.632.069-.619.069-.619 1.025.072 1.564 1.053 1.564 1.053.91 1.561 2.396 1.109 2.978.847.094-.656.357-1.109.65-1.363-2.277-.258-4.664-1.138-4.664-5.056 0-1.118.397-2.031 1.047-2.75-.104-.258-.454-1.298.099-2.71 0 0 .852-.274 2.787 1.052 1.666-.464 3.444-.464 5.11 0 1.935-1.326 2.787-1.052 2.787-1.052.553 1.412.203 2.452.099 2.71.65.719 1.047 1.632 1.047 2.75 0 3.927-2.39 4.793-4.674 5.048.366.314.688.94.688 1.905 0 1.373-.013 2.477-.013 2.809 0 .268.182.58.688.483 3.98-1.307 6.873-5.07 6.873-9.507C22.001 6.509 17.519 2.029 12 2.029z"/></svg>
+                                AlignPose on GitHub
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- The Confirmation Message Box is here, hidden by default -->
+                    <form class="contact-form" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="cta-button">Send Message</button>
+                        
+                        <div id="message-box" style="display: none;"></div>
+                    </form>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <script>
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const messageBox = document.getElementById('message-box');
+            
+            // Clear form (simulating submission)
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('subject').value = '';
+            document.getElementById('message').value = '';
+
+            // Show success message: UPDATED TEXT
+            messageBox.innerHTML = 'Message Sent! We will get back to you soon.';
+            messageBox.style.display = 'block';
+
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                messageBox.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Navigation active state logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('nav ul li a');
+            // This is just to highlight the "Contact" link when on this page
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === 'contact.html') {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+<!----------------------------> 
+<!--.......Footer.......-->
+<!---------------------------->
+
+ <style>
+  /* Footer Specific Styles (Self-Contained) */
+  .app-footer {
+    background: linear-gradient(145deg, #1e003a, #3c007a);
+    color: #bbdefb;
+    /* REDUCED PADDING: Changed from 1.25rem to 1rem */
+    padding: 1rem 1rem; 
+    margin-top: 2rem;
+    text-align: left;
+    border-top: 1px solid rgba(167, 102, 255, 0.2);
+    box-shadow: 0 -5px 20px rgba(100, 20, 255, 0.2);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Defines the top row structure */
+  .footer-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    /* FURTHER SHIFT UP: Reduced margin-bottom from 0.5rem to 0.25rem */
+    margin-bottom: 0.25rem;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    /* Allows the brand/tagline to shrink if needed */
+    flex-shrink: 0;
+  }
+
+  .footer-brand h4 {
+    color: #a766ff;
+    font-size: 1.6rem;
+    font-weight: 800;
+    /* Combined onto one line */
+    display: inline;
+    margin-right: 0.5rem;
+    text-shadow: 0 0 10px rgba(167, 102, 255, 0.5);
+  }
+
+  .footer-brand p {
+    font-size: 0.95rem;
+    display: inline;
+    margin: 0;
+  }
+
+  /* This block is retained but unused in the HTML structure provided */
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    flex-grow: 1;
+  }
+
+
+  .footer-credit {
+    font-size: 0.85rem;
+    color: #E0E7FF; 
+    text-align: left;
+    /* FURTHER SHIFT UP: Reduced margin-top from 0.3rem to 0.1rem */
+    margin-top: 0.1rem; 
+  }
+</style>
+
+<footer class="app-footer">
+  <div class="footer-content">
+
+    <div class="footer-top-row">
+      <div class="footer-brand">
+        <h4>AlignPose</h4>
+        <p>Your AI Posture Partner — Align. Improve. Evolve.</p>
+      </div>
+
+
+    </div>
+
+    <p class="footer-credit">Developed by Ayush Makone.</p>
+  </div>
+</footer>
+
+</body>
+</html>
